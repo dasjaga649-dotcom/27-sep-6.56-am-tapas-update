@@ -693,7 +693,7 @@ export const renderItinerary = (itineraryData: any, isMobile: boolean, chatMessa
           const minutes = parseFloat(String(f?.totalduration || f?.totalDuration || f?.duration || ''));
           if (!isNaN(minutes)) { const h = Math.floor(minutes/60); const m = Math.round(minutes%60); dur = `${h}h ${m}m`; }
           return `
-            <div class=\"flight-card no-break\">\n              ${logo?`<img class=\"flight-logo\" src=\"${logo}\" alt=\"${airline}\">`:'<div></div>'}\n              <div>\n                <div class=\"flight-title\">${airline} • ${from} → ${to}</div>\n                <div class=\"flight-sub\">${depT} – ${arrT}${dur?` • ${dur}`:''}</div>\n              </div>\n              <div class=\"flight-price\">${price}</div>\n            </div>
+            <div class=\"flight-card no-break\">\n              ${logo?`<img class=\"flight-logo\" src=\"${logo}\" alt=\"${airline}\">`:'<div></div>'}\n              <div>\n                <div class=\"flight-title\">${airline} • ${from} → ${to}</div>\n                <div class=\"flight-sub\">${depT} – ${arrT}${dur?` • ${dur}`:''}</div>\n              </div>\n              <div class=\"flight-price\"><span class=\"price-currency\">${priceSym}</span><span class=\"price-amount\">${priceAmt}</span></div>\n            </div>
           `;
         };
         if (cheapestF.length) add(`<div class=\"sub-title\">Cheapest</div>`);
