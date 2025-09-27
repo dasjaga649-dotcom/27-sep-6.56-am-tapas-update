@@ -1064,7 +1064,15 @@ const ChatApp: React.FC = () => {
 
           let selectedDay: number, selectedMonth: number, selectedYear: number;
           const now = new Date();
-          const minRef = (kind === 'checkout' && hiddenCheckin && hiddenCheckin.value) ? new Date(hiddenCheckin.value) : now;
+          // For checkout, ensure the selectable range starts at check-in + 1 day
+          let minRef: Date;
+          if (kind === 'checkout' && hiddenCheckin && hiddenCheckin.value) {
+            const ref = new Date(hiddenCheckin.value);
+            ref.setDate(ref.getDate() + 1);
+            minRef = ref;
+          } else {
+            minRef = now;
+          }
           const currentDay = minRef.getDate();
           const currentMonth = minRef.getMonth();
           const nowYear = minRef.getFullYear();
@@ -1078,10 +1086,17 @@ const ChatApp: React.FC = () => {
             hiddenDateInput.value = dateString;
             displayDateSpan.textContent = dateString;
             if (kind === 'checkin' && hiddenCheckout) {
-              if (!hiddenCheckout.value || hiddenCheckout.value < dateString) {
-                hiddenCheckout.value = dateString;
+              // set checkout to at least check-in + 1 day
+              const checkin = new Date(dateString);
+              const next = new Date(checkin);
+              next.setDate(next.getDate() + 1);
+              const nextMonth = String(next.getMonth() + 1).padStart(2, '0');
+              const nextDay = String(next.getDate()).padStart(2, '0');
+              const nextStr = `${next.getFullYear()}-${nextMonth}-${nextDay}`;
+              if (!hiddenCheckout.value || hiddenCheckout.value <= dateString) {
+                hiddenCheckout.value = nextStr;
                 const coDisp = qs(`#checkoutDate-display-${uid}`) as HTMLElement | null;
-                if (coDisp) coDisp.textContent = dateString;
+                if (coDisp) coDisp.textContent = nextStr;
               }
             }
           };
