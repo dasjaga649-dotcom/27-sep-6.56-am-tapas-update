@@ -62,7 +62,14 @@
 
 /* Slightly reduce gap between columns on small viewports for tighter layout */
 @media (max-width: 640px) {
-  .flight-grid { gap: 8px !important; }
+  /* Make departure column narrower and reduce gaps so it sits closer to the duration */
+  .flight-grid { gap: 6px !important; grid-template-columns: 72px 1fr 96px !important; }
+  /* Reduce card padding on small screens to save space */
+  #flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container .bg-white.rounded-2xl.shadow-md { padding: 6px !important; }
+  /* Slightly reduce airline name max-width to keep layout compact */
+  #flights-container .flight-airline-name, .flights-container .flight-airline-name { max-width: 110px; }
 }
 
 @container flightcard (max-width: 340px) {
