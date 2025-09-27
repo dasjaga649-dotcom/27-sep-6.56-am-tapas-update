@@ -1252,22 +1252,30 @@ input[type="checkbox"]:checked+.collapse-title:after {
 }
 .lightbox-close-btn {
   position: absolute;
-  right: 0.5rem;
-  top: 0.5rem;
+  right: 0.6rem;
+  top: 0.6rem;
   background: #ffffff;
   color: #111827;
   border-radius: 9999px;
-  width: 2.25rem;
-  height: 2.25rem;
-  box-shadow: 0 8px 18px rgba(0,0,0,.2);
+  width: 3rem;
+  height: 3rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,.24);
   display: grid;
   place-items: center;
-  z-index: 50;
+  z-index: 60;
+}
+/* Make the cross larger and perfectly centered */
+.lightbox-close-btn > span {
+  font-size: 1.5rem; /* larger cross */
+  line-height: 1;    /* ensure vertical centering */
+  display: inline-block;
+  transform: translateY(1px);
 }
 /* Ensure close button remains visible when lightbox-content has overflow hidden */
 .lightbox-content { overflow: visible; }
 @media (max-width: 480px) {
-  .lightbox-close-btn { width: 2rem; height: 2rem; right: 0.4rem; top: 0.4rem; }
+  .lightbox-close-btn { width: 2.6rem; height: 2.6rem; right: 0.45rem; top: 0.45rem; }
+  .lightbox-close-btn > span { font-size: 1.25rem; }
 }
 
 .amenity-option {
