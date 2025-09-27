@@ -55,6 +55,16 @@
   .text-gray-900.font-semibold { font-size: clamp(0.66rem, 2.4cqw, 0.78rem) !important; }
 }
 
+/* Make the left column (departure) narrower and bring it closer to duration on larger screens */
+@media (min-width: 640px) {
+  .flight-grid { grid-template-columns: 100px 1fr 120px !important; }
+}
+
+/* Slightly reduce gap between columns on small viewports for tighter layout */
+@media (max-width: 640px) {
+  .flight-grid { gap: 8px !important; }
+}
+
 @container flightcard (max-width: 340px) {
   .text-2xl { font-size: clamp(0.72rem, 2.8cqw, 0.84rem) !important; }
   .text-xl { font-size: clamp(0.66rem, 2.4cqw, 0.76rem) !important; }
