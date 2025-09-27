@@ -72,6 +72,11 @@
   line-height: 1.15;
 }
 
+/* Base layout for price: keep currency and amount inline on desktop */
+.flight-price { display: inline-flex; align-items: baseline; gap: 0.25rem; }
+.flight-price .price-currency { opacity: 0.9; }
+.flight-price .price-amount { font-weight: 700; }
+
 /* Smaller airline name and price on compact views */
 @media (max-width: 640px) {
   #flights-container .flight-airline-name, .flights-container .flight-airline-name { font-size: 0.8rem !important; }
