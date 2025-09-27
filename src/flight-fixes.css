@@ -75,6 +75,10 @@
   #flights-container > .bg-white.rounded-2xl.shadow-md,
   .flights-container > .bg-white.rounded-2xl.shadow-md,
   .flights-container .bg-white.rounded-2xl.shadow-md { padding: 4px !important; }
+  /* Reduce gap between card columns (airline, grid, price) */
+  #flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container > .bg-white.rounded-2xl.shadow-md,
+  .flights-container .bg-white.rounded-2xl.shadow-md { gap: 6px !important; }
   /* Tighten airline name max-width to keep layout compact */
   #flights-container .flight-airline-name, .flights-container .flight-airline-name { max-width: 70px; }
 }
