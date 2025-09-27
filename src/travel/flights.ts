@@ -72,17 +72,26 @@ const getCardHtml = (flight: any) => {
   // price and currency formatting (convert USD to INR for display)
   const currency = (getProp(flight, ['priceCurrency','pricecurrency','currency','currencyCode']) || '').toString().toUpperCase() || '';
   const rawPrice = Number(getProp(flight, ['price','amount','totalPrice','fare']) ?? 0);
-  let priceDisplay = '';
+  // Produce separated currency symbol/token and amount so we can control stacking on mobile
+  let priceSymbol = '';
+  let priceAmount = '';
   const USD_TO_INR = 83; // conservative fixed rate
   if (currency === 'INR') {
-    priceDisplay = `₹ ${rawPrice.toLocaleString('en-IN')}`;
+    priceSymbol = '₹';
+    priceAmount = rawPrice.toLocaleString('en-IN');
   } else if (currency === 'USD') {
     const inr = Math.round(rawPrice * USD_TO_INR);
-    priceDisplay = `₹ ${inr.toLocaleString('en-IN')}`;
+    priceSymbol = '₹';
+    priceAmount = inr.toLocaleString('en-IN');
   } else if (currency) {
-    priceDisplay = `${currency} ${rawPrice.toLocaleString('en-US')}`;
+    priceSymbol = currency;
+    priceAmount = rawPrice.toLocaleString('en-US');
   } else {
-    priceDisplay = rawPrice.toString();
+    // fallback: try to split non-digit prefix from stringified price
+    const asStr = rawPrice.toString();
+    const m = asStr.match(/^(\D+)?\s*(.+)$/);
+    priceSymbol = (m && m[1]) ? m[1].trim() : '';
+    priceAmount = (m && m[2]) ? m[2].trim() : asStr;
   }
 
   const travelClass = getProp(flight, ['travelclass','travelClass','cabin','cabinClass','class','fareClass']) || 'Economy';
@@ -121,7 +130,7 @@ const getCardHtml = (flight: any) => {
       </div>
       <div class="flex flex-col sm:items-end items-start gap-2 sm:min-w-[120px]">
         <div class="text-right w-full sm:w-auto">
-          <div class="text-gray-900 font-semibold flight-price">${priceDisplay}</div>
+          <div class="text-gray-900 font-semibold flight-price"><span class="price-currency">${priceSymbol}</span><span class="price-amount">${priceAmount}</span></div>
         </div>
       </div>
     </div>

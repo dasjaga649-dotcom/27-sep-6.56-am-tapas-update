@@ -675,7 +675,16 @@ export const renderItinerary = (itineraryData: any, isMobile: boolean, chatMessa
           const airline = esc(f?.airline || f?.carrier_name || f?.carrier || '');
           const from = esc(f?.from || f?.departureairportcode || '');
           const to = esc(f?.to || f?.arrivalairportcode || '');
-          const price = f?.price!=null ? `₹ ${Number(f.price).toLocaleString('en-IN')}` : esc(f?.amount||'');
+          let price = '';
+          if (f?.price != null) {
+            price = `₹ ${Number(f.price).toLocaleString('en-IN')}`;
+          } else {
+            price = esc(f?.amount||'');
+          }
+          // attempt to split into currency and amount for consistent layout
+          const priceMatch = String(price).match(/^(\D+)\s*(.+)$/);
+          const priceSym = priceMatch ? priceMatch[1] : '';
+          const priceAmt = priceMatch ? priceMatch[2] : price;
           const dep = new Date(f?.departuredatetime || f?.departureDateTime || f?.departure_time || f?.departure);
           const arr = new Date(f?.arrivaldatetime || f?.arrivalDateTime || f?.arrival_time || f?.arrival);
           const t = (d: Date) => isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });

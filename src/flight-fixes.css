@@ -81,7 +81,20 @@
 
 /* Phone-view specific tightening inside the chat's device preview */
 .phone-view #flights-container .flight-airline-name, .phone-view .flights-container .flight-airline-name { font-size: 0.74rem !important; }
-.phone-view #flights-container .flight-price, .phone-view .flights-container .flight-price { font-size: 0.82rem !important; }
+.phone-view #flights-container .flight-price, .phone-view .flights-container .flight-price { font-size: 0.82rem !important; display: inline-flex; align-items: baseline; gap: 0.25rem; }
+
+/* Stack currency symbol above amount on narrow views */
+.phone-view #flights-container .flight-price .price-currency, .phone-view .flights-container .flight-price .price-currency { display: block; font-size: 0.85em; }
+.phone-view #flights-container .flight-price .price-amount, .phone-view .flights-container .flight-price .price-amount { display: block; font-weight: 600; }
+
+@media (max-width: 480px) {
+  #flights-container .flight-price, .flights-container .flight-price {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.125rem;
+  }
+}
 .phone-view #flights-container .flight-meta, .phone-view .flights-container .flight-meta { font-size: 0.6rem !important; line-height: 1.12 !important; }
 
 /* Container queries reinforce consistency based on each card width */
