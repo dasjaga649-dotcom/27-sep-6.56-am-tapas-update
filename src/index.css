@@ -1260,16 +1260,19 @@ input[type="checkbox"]:checked+.collapse-title:after {
   width: 3rem;
   height: 3rem;
   box-shadow: 0 10px 24px rgba(0,0,0,.24);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   z-index: 60;
 }
 /* Make the cross larger and perfectly centered */
 .lightbox-close-btn > span {
-  font-size: 1.5rem; /* larger cross */
+  font-size: 1.6rem; /* larger cross */
   line-height: 1;    /* ensure vertical centering */
-  display: inline-block;
-  transform: translateY(1px);
+  display: block;
+  transform: none;
+  font-weight: 600;
 }
 /* Ensure close button remains visible when lightbox-content has overflow hidden */
 .lightbox-content { overflow: visible; }
