@@ -79,6 +79,8 @@
   #flights-container > .bg-white.rounded-2xl.shadow-md,
   .flights-container > .bg-white.rounded-2xl.shadow-md,
   .flights-container .bg-white.rounded-2xl.shadow-md { gap: 6px !important; }
+  /* Pull the central grid slightly left/right to reduce visual gap to airline/duration */
+  .flight-grid { margin-left: -8px !important; margin-right: -8px !important; }
   /* Tighten airline name max-width to keep layout compact */
   #flights-container .flight-airline-name, .flights-container .flight-airline-name { max-width: 70px; }
 }
