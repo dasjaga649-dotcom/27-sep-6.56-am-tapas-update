@@ -109,10 +109,10 @@ const getCardHtml = (flight: any) => {
         </div>
       </div>
       <div class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4 items-center">
-        <div class="flex flex-col items-end sm:items-end">
+        <div class="flex flex-col">
           <div class="text-xl sm:text-2xl font-bold leading-tight">${depTime}</div>
-          <div class="text-xs text-gray-500 flight-meta text-right">${from}</div>
-          <div class="text-xs text-gray-500 flight-meta text-right">${depDate}</div>
+          <div class="text-xs text-gray-500 flight-meta">${from}</div>
+          <div class="text-xs text-gray-500 flight-meta">${depDate}</div>
         </div>
         <div class="flex flex-col items-center justify-center">
           <div class="font-medium">${durationText}</div>
