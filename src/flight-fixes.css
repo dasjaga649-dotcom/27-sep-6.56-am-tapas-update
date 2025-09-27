@@ -55,15 +55,15 @@
   .text-gray-900.font-semibold { font-size: clamp(0.66rem, 2.4cqw, 0.78rem) !important; }
 }
 
-/* Make the left column (departure) narrower and bring it closer to duration on larger screens */
+/* Make the grid symmetric: equal spacing on left and right of duration */
 @media (min-width: 640px) {
-  .flight-grid { grid-template-columns: 100px 1fr 120px !important; }
+  .flight-grid { grid-template-columns: 120px 1fr 120px !important; gap: 12px !important; }
 }
 
-/* Slightly reduce gap between columns on small viewports for tighter layout */
+/* Tighter symmetric layout on small viewports */
 @media (max-width: 640px) {
-  /* Make departure column narrower and reduce gaps so it sits closer to the duration */
-  .flight-grid { gap: 6px !important; grid-template-columns: 72px 1fr 96px !important; }
+  /* Make departure and arrival columns equal and small so they sit close to the duration */
+  .flight-grid { gap: 4px !important; grid-template-columns: 60px 1fr 60px !important; }
   /* Reduce card padding on small screens to save space */
   #flights-container > .bg-white.rounded-2xl.shadow-md,
   .flights-container > .bg-white.rounded-2xl.shadow-md,
