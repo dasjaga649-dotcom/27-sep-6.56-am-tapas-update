@@ -86,19 +86,18 @@
 
 /* Phone-view specific tightening inside the chat's device preview */
 .phone-view #flights-container .flight-airline-name, .phone-view .flights-container .flight-airline-name { font-size: 0.74rem !important; }
-.phone-view #flights-container .flight-price, .phone-view .flights-container .flight-price { font-size: 0.82rem !important; display: inline-flex; align-items: baseline; gap: 0.25rem; }
+.phone-view #flights-container .flight-price, .phone-view .flights-container .flight-price { font-size: 0.82rem !important; display: inline-flex; align-items: baseline; gap: 0.15rem; white-space: nowrap; flex-wrap: nowrap; }
 
-/* Stack currency symbol above amount on narrow views */
-.phone-view #flights-container .flight-price .price-currency, .phone-view .flights-container .flight-price .price-currency { display: block; font-size: 0.85em; }
-.phone-view #flights-container .flight-price .price-amount, .phone-view .flights-container .flight-price .price-amount { display: block; font-weight: 600; }
+/* Keep currency symbol and amount on same line on small views */
+.phone-view #flights-container .flight-price .price-currency, .phone-view .flights-container .flight-price .price-currency { display: inline-block; font-size: 0.95em; margin-right: 0.08rem; }
+.phone-view #flights-container .flight-price .price-amount, .phone-view .flights-container .flight-price .price-amount { display: inline-block; font-weight: 600; }
 
-@media (max-width: 480px) {
+@media (max-width: 420px) {
   #flights-container .flight-price, .flights-container .flight-price {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.125rem;
+    gap: 0.06rem;
+    font-size: 0.78rem !important;
   }
+  #flights-container .flight-price .price-currency { font-size: 0.9em; }
 }
 .phone-view #flights-container .flight-meta, .phone-view .flights-container .flight-meta { font-size: 0.6rem !important; line-height: 1.12 !important; }
 
