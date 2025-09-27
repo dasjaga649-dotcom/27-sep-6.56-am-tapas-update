@@ -101,8 +101,8 @@ const getCardHtml = (flight: any) => {
 
   return `
     <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-2 sm:min-w-[120px]">
-        <img src="${logo}" alt="${airline} logo" class="w-10 h-10 rounded object-contain bg-white" onerror="this.onerror=null;this.src='${imageComingSoon}'; this.style.objectFit='contain'"/>
+      <div class="flex items-center gap-2 sm:min-w-[64px]">
+        <img src="${logo}" alt="${airline} logo" class="w-8 h-8 rounded object-contain bg-white" onerror="this.onerror=null;this.src='${imageComingSoon}'; this.style.objectFit='contain'"/>
         <div class="flex flex-col">
           <div class="font-semibold text-gray-800 flight-airline-name">${airline}</div>
           <span class="px-2 py-0.5 text-xs bg-gray-100 text-gray-700 rounded-full inline-block mt-1">${travelClass}</span>
