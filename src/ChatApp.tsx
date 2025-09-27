@@ -1064,7 +1064,15 @@ const ChatApp: React.FC = () => {
 
           let selectedDay: number, selectedMonth: number, selectedYear: number;
           const now = new Date();
-          const minRef = (kind === 'checkout' && hiddenCheckin && hiddenCheckin.value) ? new Date(hiddenCheckin.value) : now;
+          // For checkout, ensure the selectable range starts at check-in + 1 day
+          let minRef: Date;
+          if (kind === 'checkout' && hiddenCheckin && hiddenCheckin.value) {
+            const ref = new Date(hiddenCheckin.value);
+            ref.setDate(ref.getDate() + 1);
+            minRef = ref;
+          } else {
+            minRef = now;
+          }
           const currentDay = minRef.getDate();
           const currentMonth = minRef.getMonth();
           const nowYear = minRef.getFullYear();
@@ -1078,10 +1086,17 @@ const ChatApp: React.FC = () => {
             hiddenDateInput.value = dateString;
             displayDateSpan.textContent = dateString;
             if (kind === 'checkin' && hiddenCheckout) {
-              if (!hiddenCheckout.value || hiddenCheckout.value < dateString) {
-                hiddenCheckout.value = dateString;
+              // set checkout to at least check-in + 1 day
+              const checkin = new Date(dateString);
+              const next = new Date(checkin);
+              next.setDate(next.getDate() + 1);
+              const nextMonth = String(next.getMonth() + 1).padStart(2, '0');
+              const nextDay = String(next.getDate()).padStart(2, '0');
+              const nextStr = `${next.getFullYear()}-${nextMonth}-${nextDay}`;
+              if (!hiddenCheckout.value || hiddenCheckout.value <= dateString) {
+                hiddenCheckout.value = nextStr;
                 const coDisp = qs(`#checkoutDate-display-${uid}`) as HTMLElement | null;
-                if (coDisp) coDisp.textContent = dateString;
+                if (coDisp) coDisp.textContent = nextStr;
               }
             }
           };
@@ -1139,38 +1154,61 @@ const ChatApp: React.FC = () => {
             const yEl = yearList?.querySelector(`[data-value="${selectedYear}"]`) as HTMLElement | null; yEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           };
 
-          const handleScroll = (list: HTMLElement & { scrollTimeout?: any }, setter: (v: number) => void) => {
-            clearTimeout(list.scrollTimeout);
-            list.scrollTimeout = setTimeout(() => {
-              const listItems = Array.from(list.children) as HTMLElement[];
-              const validItems = listItems.filter((li) => (li as HTMLElement).dataset && (li as HTMLElement).dataset.value);
-              if (!validItems.length) return;
-              let closestItem: HTMLElement = validItems[0];
-              let minDistance = Infinity;
-              const listRect = list.getBoundingClientRect();
-              validItems.forEach((item: HTMLElement) => {
-                const rect = item.getBoundingClientRect();
-                const distance = Math.abs((rect.top + rect.bottom) / 2 - (listRect.top + listRect.bottom) / 2);
-                if (distance < minDistance) { minDistance = distance; closestItem = item; }
-              });
-              const dataVal = (closestItem.dataset || ({} as any)).value;
-              if (closestItem && dataVal) {
-                const value = parseInt(dataVal, 10);
-                setter(value);
-                updateDateFields(); updateHighlightPosition(); updateSelectedClasses();
+          const enforceMinSelected = () => {
+          try {
+            const selDate = new Date(selectedYear, selectedMonth, selectedDay);
+            if (kind === 'checkout' && minRef) {
+              const minD = new Date(minRef.getFullYear(), minRef.getMonth(), minRef.getDate());
+              if (selDate < minD) {
+                selectedYear = minD.getFullYear(); selectedMonth = minD.getMonth(); selectedDay = minD.getDate();
               }
-            }, 50);
-          };
-
-          const handleClick = (event: any, setter: (v: number) => void, updateCallback: () => void) => {
-            const li = event.target.closest('li');
-            if (li && (li as any).dataset.value) {
-              const value = parseInt((li as any).dataset.value, 10);
-              setter(value);
-              updateCallback();
-              updateDateFields(); updateHighlightPosition(); updateSelectedClasses(); scrollToSelected(); animateToFinalView();
+            } else {
+              // for checkin ensure not before today
+              const today = new Date();
+              const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+              if (selDate < t) {
+                selectedYear = t.getFullYear(); selectedMonth = t.getMonth(); selectedDay = t.getDate();
+              }
             }
-          };
+          } catch (e) { /* ignore */ }
+        };
+
+        const handleScroll = (list: HTMLElement & { scrollTimeout?: any }, setter: (v: number) => void) => {
+          clearTimeout(list.scrollTimeout);
+          list.scrollTimeout = setTimeout(() => {
+            const listItems = Array.from(list.children) as HTMLElement[];
+            const validItems = listItems.filter((li) => (li as HTMLElement).dataset && (li as HTMLElement).dataset.value);
+            if (!validItems.length) return;
+            let closestItem: HTMLElement = validItems[0];
+            let minDistance = Infinity;
+            const listRect = list.getBoundingClientRect();
+            validItems.forEach((item: HTMLElement) => {
+              const rect = item.getBoundingClientRect();
+              const distance = Math.abs((rect.top + rect.bottom) / 2 - (listRect.top + listRect.bottom) / 2);
+              if (distance < minDistance) { minDistance = distance; closestItem = item; }
+            });
+            const dataVal = (closestItem.dataset || ({} as any)).value;
+            if (closestItem && dataVal) {
+              const value = parseInt(dataVal, 10);
+              setter(value);
+              // enforce min after setter
+              enforceMinSelected();
+              updateDateFields(); updateHighlightPosition(); updateSelectedClasses();
+            }
+          }, 50);
+        };
+
+        const handleClick = (event: any, setter: (v: number) => void, updateCallback: () => void) => {
+          const li = event.target.closest('li');
+          if (li && (li as any).dataset.value) {
+            const value = parseInt((li as any).dataset.value, 10);
+            setter(value);
+            updateCallback();
+            // enforce min after setter
+            enforceMinSelected();
+            updateDateFields(); updateHighlightPosition(); updateSelectedClasses(); scrollToSelected(); animateToFinalView();
+          }
+        };
 
           const closeOtherDateModals = () => {
           try {

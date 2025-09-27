@@ -72,17 +72,26 @@ const getCardHtml = (flight: any) => {
   // price and currency formatting (convert USD to INR for display)
   const currency = (getProp(flight, ['priceCurrency','pricecurrency','currency','currencyCode']) || '').toString().toUpperCase() || '';
   const rawPrice = Number(getProp(flight, ['price','amount','totalPrice','fare']) ?? 0);
-  let priceDisplay = '';
+  // Produce separated currency symbol/token and amount so we can control stacking on mobile
+  let priceSymbol = '';
+  let priceAmount = '';
   const USD_TO_INR = 83; // conservative fixed rate
   if (currency === 'INR') {
-    priceDisplay = `₹ ${rawPrice.toLocaleString('en-IN')}`;
+    priceSymbol = '₹';
+    priceAmount = rawPrice.toLocaleString('en-IN');
   } else if (currency === 'USD') {
     const inr = Math.round(rawPrice * USD_TO_INR);
-    priceDisplay = `₹ ${inr.toLocaleString('en-IN')}`;
+    priceSymbol = '₹';
+    priceAmount = inr.toLocaleString('en-IN');
   } else if (currency) {
-    priceDisplay = `${currency} ${rawPrice.toLocaleString('en-US')}`;
+    priceSymbol = currency;
+    priceAmount = rawPrice.toLocaleString('en-US');
   } else {
-    priceDisplay = rawPrice.toString();
+    // fallback: try to split non-digit prefix from stringified price
+    const asStr = rawPrice.toString();
+    const m = asStr.match(/^(\D+)?\s*(.+)$/);
+    priceSymbol = (m && m[1]) ? m[1].trim() : '';
+    priceAmount = (m && m[2]) ? m[2].trim() : asStr;
   }
 
   const travelClass = getProp(flight, ['travelclass','travelClass','cabin','cabinClass','class','fareClass']) || 'Economy';
@@ -92,15 +101,15 @@ const getCardHtml = (flight: any) => {
 
   return `
     <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="flex items-center gap-3 sm:min-w-[160px]">
-        <img src="${logo}" alt="${airline} logo" class="w-10 h-10 rounded object-contain bg-white" onerror="this.onerror=null;this.src='${imageComingSoon}'; this.style.objectFit='contain'"/>
+      <div class="flex items-center gap-2 sm:min-w-[64px]">
+        <img src="${logo}" alt="${airline} logo" class="w-8 h-8 rounded object-contain bg-white" onerror="this.onerror=null;this.src='${imageComingSoon}'; this.style.objectFit='contain'"/>
         <div class="flex flex-col">
           <div class="font-semibold text-gray-800 flight-airline-name">${airline}</div>
           <span class="px-2 py-0.5 text-xs bg-gray-100 text-gray-700 rounded-full inline-block mt-1">${travelClass}</span>
         </div>
       </div>
-      <div class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-4 items-center">
-        <div class="flex flex-col">
+      <div class="flex-1 grid flight-grid grid-cols-2 sm:grid-cols-3 gap-4 items-center">
+        <div class="flex flex-col flight-departure">
           <div class="text-xl sm:text-2xl font-bold leading-tight">${depTime}</div>
           <div class="text-xs text-gray-500 flight-meta">${from}</div>
           <div class="text-xs text-gray-500 flight-meta">${depDate}</div>
@@ -113,7 +122,7 @@ const getCardHtml = (flight: any) => {
           </div>
           <div class="text-xs text-gray-500">${stopsText}</div>
         </div>
-        <div class="flex flex-col items-end sm:items-end">
+        <div class="flex flex-col flight-arrival">
           <div class="text-xl sm:text-2xl font-bold leading-tight">${arrTime}</div>
           <div class="text-xs text-gray-500 flight-meta">${to}</div>
           <div class="text-xs text-gray-500 flight-meta">${arrDate}</div>
@@ -121,7 +130,7 @@ const getCardHtml = (flight: any) => {
       </div>
       <div class="flex flex-col sm:items-end items-start gap-2 sm:min-w-[120px]">
         <div class="text-right w-full sm:w-auto">
-          <div class="text-gray-900 font-semibold flight-price">${priceDisplay}</div>
+          <div class="text-gray-900 font-semibold flight-price"><span class="price-currency">${priceSymbol}</span><span class="price-amount">${priceAmount}</span></div>
         </div>
       </div>
     </div>

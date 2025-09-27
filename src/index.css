@@ -302,6 +302,23 @@ main {
 .travel-card-details {
   max-height: calc(100% - 2rem);
   overflow-y: auto;
+  /* visually hide native scrollbars but keep scroll functionality */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.travel-card-details::-webkit-scrollbar { width: 0; height: 0; }
+.travel-card-details::-webkit-scrollbar-thumb { background: transparent; }
+/* Optionally provide a subtle fade to indicate scrollable content */
+.travel-card-details::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.4));
+  opacity: 0.9;
 }
 
 .attraction-icon {
@@ -1252,16 +1269,33 @@ input[type="checkbox"]:checked+.collapse-title:after {
 }
 .lightbox-close-btn {
   position: absolute;
-  right: -0.75rem;
-  top: -0.75rem;
+  right: 0.6rem;
+  top: 0.6rem;
   background: #ffffff;
   color: #111827;
   border-radius: 9999px;
-  width: 2.75rem;
-  height: 2.75rem;
-  box-shadow: 0 10px 20px rgba(0,0,0,.2);
-  display: grid;
-  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 60;
+}
+/* Make the cross larger and perfectly centered */
+.lightbox-close-btn > span {
+  font-size: 1.6rem; /* larger cross */
+  line-height: 1;    /* ensure vertical centering */
+  display: block;
+  transform: none;
+  font-weight: 600;
+}
+/* Ensure close button remains visible when lightbox-content has overflow hidden */
+.lightbox-content { overflow: visible; }
+@media (max-width: 480px) {
+  .lightbox-close-btn { width: 2.6rem; height: 2.6rem; right: 0.45rem; top: 0.45rem; }
+  .lightbox-close-btn > span { font-size: 1.25rem; }
 }
 
 .amenity-option {

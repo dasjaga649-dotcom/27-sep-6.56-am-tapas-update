@@ -675,7 +675,16 @@ export const renderItinerary = (itineraryData: any, isMobile: boolean, chatMessa
           const airline = esc(f?.airline || f?.carrier_name || f?.carrier || '');
           const from = esc(f?.from || f?.departureairportcode || '');
           const to = esc(f?.to || f?.arrivalairportcode || '');
-          const price = f?.price!=null ? `₹ ${Number(f.price).toLocaleString('en-IN')}` : esc(f?.amount||'');
+          let price = '';
+          if (f?.price != null) {
+            price = `₹ ${Number(f.price).toLocaleString('en-IN')}`;
+          } else {
+            price = esc(f?.amount||'');
+          }
+          // attempt to split into currency and amount for consistent layout
+          const priceMatch = String(price).match(/^(\D+)\s*(.+)$/);
+          const priceSym = priceMatch ? priceMatch[1] : '';
+          const priceAmt = priceMatch ? priceMatch[2] : price;
           const dep = new Date(f?.departuredatetime || f?.departureDateTime || f?.departure_time || f?.departure);
           const arr = new Date(f?.arrivaldatetime || f?.arrivalDateTime || f?.arrival_time || f?.arrival);
           const t = (d: Date) => isNaN(d.getTime()) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -684,7 +693,7 @@ export const renderItinerary = (itineraryData: any, isMobile: boolean, chatMessa
           const minutes = parseFloat(String(f?.totalduration || f?.totalDuration || f?.duration || ''));
           if (!isNaN(minutes)) { const h = Math.floor(minutes/60); const m = Math.round(minutes%60); dur = `${h}h ${m}m`; }
           return `
-            <div class=\"flight-card no-break\">\n              ${logo?`<img class=\"flight-logo\" src=\"${logo}\" alt=\"${airline}\">`:'<div></div>'}\n              <div>\n                <div class=\"flight-title\">${airline} • ${from} → ${to}</div>\n                <div class=\"flight-sub\">${depT} – ${arrT}${dur?` • ${dur}`:''}</div>\n              </div>\n              <div class=\"flight-price\">${price}</div>\n            </div>
+            <div class=\"flight-card no-break\">\n              ${logo?`<img class=\"flight-logo\" src=\"${logo}\" alt=\"${airline}\">`:'<div></div>'}\n              <div>\n                <div class=\"flight-title\">${airline} • ${from} → ${to}</div>\n                <div class=\"flight-sub\">${depT} – ${arrT}${dur?` • ${dur}`:''}</div>\n              </div>\n              <div class=\"flight-price\"><span class=\"price-currency\">${priceSym}</span><span class=\"price-amount\">${priceAmt}</span></div>\n            </div>
           `;
         };
         if (cheapestF.length) add(`<div class=\"sub-title\">Cheapest</div>`);
