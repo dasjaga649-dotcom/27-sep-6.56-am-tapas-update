@@ -63,11 +63,14 @@
 /* Tighter symmetric layout on small viewports */
 @media (max-width: 640px) {
   /* Make departure and arrival columns very narrow and reduce gap so they sit close to the duration */
-  .flight-grid { gap: 2px !important; grid-template-columns: 48px 1fr 48px !important; }
+  .flight-grid { gap: 2px !important; grid-template-columns: 40px 1fr 40px !important; }
   /* Reduce internal padding of the left/right blocks so content moves nearer the duration */
-  .flight-grid > div { padding-left: 4px; padding-right: 4px; }
-  .flight-grid > div:first-child { padding-right: 2px; }
-  .flight-grid > div:last-child { padding-left: 2px; }
+  .flight-grid > div { padding-left: 2px; padding-right: 2px; }
+  .flight-grid > div:first-child { padding-right: 0; }
+  .flight-grid > div:last-child { padding-left: 0; }
+  /* Right-align departure content so it hugs the duration column */
+  .flight-grid .flight-departure { align-items: flex-end; }
+  .flight-grid .flight-arrival { align-items: flex-start; }
   /* Reduce card padding on small screens to save space */
   #flights-container > .bg-white.rounded-2xl.shadow-md,
   .flights-container > .bg-white.rounded-2xl.shadow-md,
